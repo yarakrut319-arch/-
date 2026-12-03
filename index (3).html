@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DBD Mobile — фан-версия: скачать и установить</title>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4e1ec;--fg:#14101a;--ac:#b4001f;--ac2:#006d77;--ln:rgba(20,16,26,.25);--f:'Unbounded','Arial Black',sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b10;--fg:#e8e2d0;--ac:#ffb21a;--ac2:#3fe0c5;--ln:rgba(232,226,208,.22)}}
+:root[data-theme="dark"]{--bg:#0d0b10;--fg:#e8e2d0;--ac:#ffb21a;--ac2:#3fe0c5;--ln:rgba(232,226,208,.22)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.6 var(--m);overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.grid{position:absolute;inset:0;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/64px 100%;opacity:.35}
+.b{position:absolute;width:50vmax;height:50vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:fl 18s ease-in-out infinite alternate;will-change:transform}
+.b1{background:var(--ac);left:-15vmax;top:-10vmax}
+.b2{background:var(--ac2);right:-20vmax;top:35vh;animation-duration:24s}
+.b3{background:#7a1fa2;left:20vw;bottom:-25vmax;animation-duration:30s}
+@keyframes fl{to{transform:translate3d(12vw,10vh,0) scale(1.25)}}
+.ov{position:fixed;inset:0;z-index:40;pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5}
+.scan::after{content:"";position:absolute;left:0;right:0;height:18vh;top:-20vh;background:linear-gradient(transparent,var(--ac2),transparent);opacity:.1;animation:sw 7s linear infinite}
+@keyframes sw{to{transform:translate3d(0,140vh,0)}}
+main,footer{position:relative;z-index:1}
+.pre{position:fixed;inset:0;z-index:90;background:var(--fg);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:5vw;clip-path:inset(0);font-family:var(--f)}
+.pre.off{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.pre b{font-size:clamp(5rem,28vw,22rem);line-height:.8;font-weight:900;align-self:flex-end}
+#cur,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:95;display:none}
+#cur i{display:block;width:38px;height:38px;margin:-19px;border:1px solid var(--ac);border-radius:50%;transition:transform .25s,background .25s;mix-blend-mode:difference}
+#dot{width:6px;height:6px;margin:-3px;background:var(--ac);border-radius:50%}
+.cur #cur,.cur #dot{display:block}
+.cur,.cur a,.cur button{cursor:none}
+#cur.h i{transform:scale(2.2);background:var(--ac);opacity:.6}
+.top{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between;padding:1rem 4vw;border-bottom:1px solid var(--ln);font-size:11px}
+.top span:nth-child(2){color:var(--ac2)}
+.blink{animation:bl 1s steps(2) infinite;color:var(--ac)}
+@keyframes bl{50%{opacity:0}}
+.hero{position:relative;padding:6vh 4vw 4vh;min-height:92vh}
+h1{margin:0;font:900 clamp(3.4rem,17vw,16rem)/.82 var(--f);letter-spacing:-.05em}
+h1 span{display:block}
+h1 .o{color:transparent;-webkit-text-stroke:2px var(--fg);margin-left:8vw}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.ch{display:inline-block;transform:translate3d(0,110%,0) rotate(9deg);opacity:0}
+.in .ch{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes up{to{transform:none;opacity:1}}
+h1:hover .o{-webkit-text-stroke-color:var(--ac);transform:skewX(-8deg);transition:transform .3s}
+h1 .o{transition:transform .3s,-webkit-text-stroke-color .3s}
+.stk{position:absolute;padding:.4rem .8rem;border:2px solid var(--fg);background:var(--bg);font:700 11px var(--f);transform:rotate(-7deg);will-change:transform}
+.s1{right:6vw;top:7vh;background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.s2{right:22vw;top:30vh;transform:rotate(5deg)}
+.s3{left:55vw;top:52vh;color:var(--ac2);border-color:var(--ac2)}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:4vw;margin-top:6vh;align-items:end}
+.lead{font-size:clamp(1rem,2vw,1.3rem);max-width:46ch;min-height:6.5em;border-left:3px solid var(--ac);padding-left:1rem}
+pre{margin:0;color:var(--ac2);font-size:12px;line-height:1.15}
+.btn{display:inline-block;position:relative;overflow:hidden;isolation:isolate;padding:1.2rem 1.6rem;border:2px solid var(--fg);font:900 .85rem var(--f);text-decoration:none;will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ac);transform:translate3d(0,101%,0);transition:transform .35s;z-index:-1}
+.btn:hover::before{transform:none}.btn:hover{color:var(--bg)}
+.mq{overflow:hidden;border-block:2px solid var(--fg);background:var(--fg);color:var(--bg);font:900 clamp(1.4rem,5vw,3.4rem)/1.3 var(--f);white-space:nowrap;position:relative;z-index:1}
+.mq>div{display:flex;width:max-content;animation:mq 28s linear infinite;will-change:transform}
+.mq.r{background:var(--ac);border-color:var(--ac);font-size:clamp(1rem,2.6vw,1.8rem)}
+.mq.r>div{animation-direction:reverse;animation-duration:18s}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.mq span{padding-right:2rem}
+.man{padding:14vh 4vw;display:grid;grid-template-columns:.4fr 1fr;gap:4vw}
+.man h2,.num h2,.help h2{margin:0;font:900 clamp(2rem,6vw,5rem)/.95 var(--f);letter-spacing:-.03em}
+.man p{margin:0 0 1rem;max-width:58ch;font-size:15px}
+.tag{font-size:11px;color:var(--ac2)}
+.num{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ln);position:relative;z-index:1}
+.num div{padding:2rem 4vw 2rem 1.4rem;border-right:1px solid var(--ln)}
+.num b{display:block;font:900 clamp(2.4rem,7vw,6rem)/1 var(--f);color:var(--ac)}
+.hs{position:relative;z-index:1;height:300vh}
+.hsin{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.hsin>h2{margin:0 4vw;font:900 clamp(2rem,6vw,5rem)/.95 var(--f)}
+.trk{display:flex;gap:2vw;padding:0 4vw;width:max-content;will-change:transform}
+.pn{width:min(80vw,460px);min-height:48vh;border:2px solid var(--fg);padding:1.4rem;background:color-mix(in srgb,var(--bg) 82%,transparent);position:relative}
+.pn::before,.pn::after{content:"";position:absolute;width:14px;height:14px;border:3px solid var(--ac)}
+.pn::before{top:-3px;left:-3px;border-right:0;border-bottom:0}.pn::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.pn b{font:900 5rem/1 var(--f);color:transparent;-webkit-text-stroke:1px var(--ac)}
+.pn h3{margin:.4rem 0;font:900 1.3rem var(--f)}
+.pn ul{padding-left:1.1rem;margin:.6rem 0}
+.bar{margin:0 4vw;height:3px;background:var(--ln)}.bar i{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%}
+.help{padding:14vh 4vw}
+.help ul{list-style:none;margin:2rem 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.help li{border-top:3px solid var(--ac);padding-top:.8rem}
+.help li b{font:900 1rem var(--f)}
+.fin{text-align:center;padding:10vh 4vw}
+footer{padding:2rem 4vw 4rem;border-top:1px solid var(--ln);font-size:11px;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer p{margin:0;max-width:60ch}
+@media(max-width:760px){.cols,.man,.help ul{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.s2,.s3{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+.ch{transform:none;opacity:1}.pre,#cur,#dot{display:none!important}.hs{height:auto!important}.hsin{position:static;height:auto;padding:4rem 0}.trk{flex-direction:column;width:auto;transform:none!important}.pn{width:auto}.bar{display:none}.mq{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true"><span>ТУМАН ЗАГРУЖАЕТСЯ</span><b id="n">0</b></div>
+<div id="cur" aria-hidden="true"><i></i></div><div id="dot" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"><i class="grid"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i></div>
+<div class="ov" aria-hidden="true"><i class="grain"></i><i class="scan"></i></div>
+
+<main>
+<div class="top"><span>сборка 292949</span><span id="clk">00:00:00</span><span>неофициальная фан-версия</span><span class="blink">● в сети</span></div>
+
+<section class="hero">
+<h1><span data-split>DEAD BY</span><span data-split>DAYLIGHT</span><span class="o" data-split>MOBILE</span></h1>
+<div class="stk s1" data-p="-.12">фан-версия</div>
+<div class="stk s2" data-p=".1">Android arm64</div>
+<div class="stk s3" data-p="-.06">5 ГБ</div>
+<div class="cols">
+<p class="lead" data-type="Официальный мини-апп в Telegram закрыт на техобслуживание. Эта страница — путь в обход: файл, установщик и пять шагов до запуска.">Официальный мини-апп в Telegram закрыт на техобслуживание. Эта страница — путь в обход: файл, установщик и пять шагов до запуска.</p>
+<div>
+<a class="btn" data-mag href="https://drive.google.com/file/d/1a2teHulghpTyAoVuYis-I_9r9bFvkdrV/view?usp=drivesdk" target="_blank" rel="noopener">Скачать с Google Drive</a>
+<pre aria-hidden="true">
+  _.-"""-._
+ /  X   X  \
+ \    ^    /
+  '.-===-.'</pre>
+</div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>ПРЯЧЬСЯ</span><span>ЧИНИ ГЕНЕРАТОРЫ</span><span>БЕГИ</span><span>НЕ ОГЛЯДЫВАЙСЯ</span><span>ПРЯЧЬСЯ</span><span>ЧИНИ ГЕНЕРАТОРЫ</span><span>БЕГИ</span><span>НЕ ОГЛЯДЫВАЙСЯ</span></div></div>
+
+<section class="man">
+<div><h2 data-split>Зачем это</h2><p class="tag">координаты: 54.7° N / 20.5° E</p></div>
+<div>
+<p>Игра выходит одним большим пакетом: базовый файл на 15 МБ плюс части под архитектуру процессора, экран и ресурсы. Если отправить только базу, телефон ответит «не поддерживается».</p>
+<p>Поэтому здесь лежит полный архив в формате <b>.apks</b>, со всеми частями сразу. Его ставит установщик SAI или любой из его аналогов.</p>
+<p class="tag">Неофициальная фан-версия: не связана с Behaviour Interactive и NetEase.</p>
+</div>
+</section>
+
+<div class="num">
+<div><b data-count="5">0</b>ГБ скачать</div>
+<div><b data-count="10">0</b>ГБ свободно</div>
+<div><b data-count="64">0</b>бит, arm64</div>
+<div><b data-count="5">0</b>шагов</div>
+</div>
+
+<div class="mq r" aria-hidden="true"><div><span>SAI</span><span>App Manager</span><span>APKMirror Installer</span><span>.apks</span><span>SAI</span><span>App Manager</span><span>APKMirror Installer</span><span>.apks</span></div></div>
+
+<section class="hs" id="hs">
+<div class="hsin">
+<h2 data-split>Установка</h2>
+<div class="trk" id="trk">
+<article class="pn"><b>01</b><h3>Скачай файл</h3><p>Открой ссылку на Google Drive и нажми «Скачать». Если Drive пишет, что не может проверить файл на вирусы, жми «Всё равно скачать». Нужен Wi-Fi: 5 ГБ.</p></article>
+<article class="pn"><b>02</b><h3>Поставь установщик</h3><p>Обычный установщик не соберёт части игры. Нужен один из этих:</p><ul><li>SAI (Split APKs Installer)</li><li>App Manager</li><li>APKMirror Installer</li></ul></article>
+<article class="pn"><b>03</b><h3>Освободи место</h3><p>Нужно около 10 ГБ: 5 под файл и столько же под установленную игру. Когда телефон спросит, разреши установщику ставить приложения из неизвестных источников.</p></article>
+<article class="pn"><b>04</b><h3>Выбери файл</h3><p>В SAI: Install → Select files → выбери скачанный .apks → Install. В аналогах путь такой же: открыть файл через установщик.</p></article>
+<article class="pn"><b>05</b><h3>Дождись и запускай</h3><p>Установка идёт несколько минут. Не закрывай установщик, пока не появится кнопка «Открыть». Телефон лучше держать на зарядке.</p></article>
+</div>
+<div class="bar"><i id="pg"></i></div>
+</div>
+</section>
+
+<section class="help">
+<h2 data-split>Не встало?</h2>
+<ul>
+<li><b>Файл на 15 МБ</b><p>Это только база. Нужен полный .apks, он весит гигабайты.</p></li>
+<li><b>Нет места</b><p>Освободи 10 ГБ и повтори. Недокачанный файл тоже даёт ошибку: скачай заново.</p></li>
+<li><b>Не поддерживается</b><p>Нужен 64-битный телефон (arm64) и достаточно свежий Android. На старых моделях игра не пойдёт.</p></li>
+</ul>
+</section>
+
+<section class="fin">
+<a class="btn" data-mag href="https://drive.google.com/file/d/1a2teHulghpTyAoVuYis-I_9r9bFvkdrV/view?usp=drivesdk" target="_blank" rel="noopener">Скачать .apks</a>
+</section>
+</main>
+
+<footer><p>Ставь только то, чему доверяешь. Страница сделана для друзей, без рекламы и сбора данных.</p><span>сборка 292949</span></footer>
+
+<script>
+(()=>{
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
+$$('[data-split]').forEach(el=>{const t=el.textContent;let i=0;el.setAttribute('aria-label',t);el.innerHTML=t.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="ch" style="--i:'+(i++)+'">'+c+'</span>').join('')+'</span>').join(' ')});
+$$('.mq>div').forEach(d=>d.innerHTML+=d.innerHTML);
+const typ=$$('[data-type]');if(!R)typ.forEach(e=>e.textContent='');
+function count(el){const to=+el.dataset.count;if(R){el.textContent=to;return}const s=performance.now();(function f(t){const p=Math.min(1,(t-s)/1400);el.textContent=Math.round(p*to);if(p<1)requestAnimationFrame(f)})(s)}
+function type(el){const t=el.dataset.type;if(R){el.textContent=t;return}let i=0;const id=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(id)},28)}
+function start(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');if(t.dataset.count)count(t);if(t.dataset.type)type(t);io.unobserve(t)}),{threshold:.25});$$('[data-split],[data-count],[data-type]').forEach(e=>io.observe(e))}
+const pre=$('#pre'),n=$('#n');
+if(R){pre.remove();start()}else{const s=performance.now();(function f(t){const p=Math.min(1,(t-s)/1700);n.textContent=Math.floor(p*100);if(p<1)return requestAnimationFrame(f);pre.classList.add('off');pre.addEventListener('transitionend',()=>pre.remove());start()})(s)}
+setInterval(()=>$('#clk').textContent=new Date().toLocaleTimeString('ru-RU'),1000);
+if(!R&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+document.documentElement.classList.add('cur');
+const c=$('#cur'),d=$('#dot');let x=0,y=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.transform='translate3d('+x+'px,'+y+'px,0)'});
+(function f(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(f)})();
+document.addEventListener('pointerover',e=>c.classList.toggle('h',!!e.target.closest('a,button')));
+$$('[data-mag]').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate3d('+(e.clientX-r.left-r.width/2)*.25+'px,'+(e.clientY-r.top-r.height/2)*.25+'px,0)'});el.addEventListener('pointerleave',()=>el.style.transform='')})}
+if(!R){
+const hs=$('#hs'),tr=$('#trk'),pg=$('#pg'),ps=$$('[data-p]');let tk=0;
+const size=()=>hs.style.height=(tr.scrollWidth-innerWidth+innerHeight)+'px';
+function upd(){tk=0;const r=hs.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(hs.offsetHeight-innerHeight)));tr.style.transform='translate3d('+(-p*(tr.scrollWidth-innerWidth))+'px,0,0)';pg.style.transform='scaleX('+p+')';ps.forEach(e=>e.style.transform='translate3d(0,'+scrollY*e.dataset.p+'px,0) rotate('+(e.classList.contains('s2')?5:-7)+'deg)')}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
+addEventListener('resize',()=>{size();upd()});size();upd()}
+})();
+</script>
+</body>
+</html>
